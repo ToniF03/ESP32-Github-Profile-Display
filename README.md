@@ -327,6 +327,7 @@ Planned features and improvements:
 - [ ] **Configuration**
   
   - [ ] Web-based configuration portal (WiFi manager)
+  - [ ] Multiple WiFi Credentials
   - [ ] Multiple GitHub account profiles with switching
   - [x] Multi-Language Support
 
