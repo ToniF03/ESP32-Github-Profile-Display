@@ -17,7 +17,6 @@ jobs:
         with:
           clang-format-version: '18'
           check-path: 'src include lib'
-          extensions: 'c,cpp,h,hpp'
 
   static-analysis:
     name: Static Analysis (pio check)
