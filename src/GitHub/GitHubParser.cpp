@@ -39,6 +39,7 @@ GitHubProfile *GitHubParser::getProfile(const String User)
     profile->company = doc["company"].as<String>();
     profile->email = doc["email"].as<String>();
     profile->name = doc["name"].as<String>();
+    profile->username = doc["login"].as<String>();
     profile->twitterUsername = doc["twitter_username"].as<String>();
 
     Serial.println("[✓] Successfully fetched GitHub profile data for user: " + User);

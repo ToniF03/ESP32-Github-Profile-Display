@@ -163,21 +163,21 @@ void DisplayRenderer::drawFooter(const GitHubProfile *profile, const DeviceInfor
     _display.setFont(&Roboto_Regular_6pt8b);
     _display.fillRect(0, 464, 16, 16, GxEPD_BLACK);
     _display.drawBitmap(0, 464, sy_github_16x16, 16, 16, GxEPD_WHITE);
-    _display.getTextBounds(String(profile->username) + " (" + profile->name + ")", 0, 0, &tbx, &tby, &tbw, &tbh);
-    _display.setCursor(20, DisplayConfig::Width - tbh * 0.25);
+    _display.getTextBounds(String(profile->username) + " (" + profile->name + ")", 20, 0, &tbx, &tby, &tbw, &tbh);
+    _display.setCursor(20, DisplayConfig::Height - tbh * 0.25);
     _display.print(String(profile->username) + " (" + profile->name + ")");
 
     // Display current date and time in footer
     _display.getTextBounds(deviceInformation.time_string, 0, 0, &tbx, &tby, &tbw, &tbh);
-    _display.setCursor(795 - tbw, DisplayConfig::Width - tbh * 0.33);
+    _display.setCursor(795 - tbw, DisplayConfig::Height - tbh * 0.33);
     _display.print(deviceInformation.time_string);
 
     _display.fillRect(770 - tbw, 464, 16, 16, GxEPD_BLACK);
     _display.drawBitmap(770 - tbw, 464, wi_time_1_16x16, 16, 16, GxEPD_WHITE);
 
     // Display WiFi signal strength with appropriate icon
-    _display.getTextBounds(String(deviceInformation.WiFi_Description) + " (" + deviceInformation.WiFi_Strength + " dbm)", 770 - tbw, DisplayConfig::Width, &tbx, &tby, &tbw, &tbh);
-    _display.setCursor(tbx - 10 - tbw, DisplayConfig::Width - tbh * 0.33);
+    _display.getTextBounds(String(deviceInformation.WiFi_Description) + " (" + deviceInformation.WiFi_Strength + " dbm)", 770 - tbw, DisplayConfig::Height, &tbx, &tby, &tbw, &tbh);
+    _display.setCursor(tbx - 10 - tbw, DisplayConfig::Height - tbh * 0.33);
     _display.print(String(deviceInformation.WiFi_Description) + " (" + deviceInformation.WiFi_Strength + " dBm)");
     _display.fillRect(tbx - 31 - tbw, 464, 16, 16, GxEPD_BLACK);
 
