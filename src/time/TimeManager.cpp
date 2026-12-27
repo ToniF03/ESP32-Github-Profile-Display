@@ -8,15 +8,27 @@
 
 #include "TimeManager.h"
 
+#include <time.h>
+
 bool TimeManager::begin()
 {
-    configTime(TimeConfig::GmtOffset, TimeConfig::DstOffset, TimeConfig::Server);
+    configTzTime(TimeConfig::TimeZone, TimeConfig::Server);
 
     tm time;
 
     _synchronized = ::getLocalTime(&time);
 
     return _synchronized;
+}
+
+bool TimeManager::isGermanSummerTime() const
+{
+    tm localTime;
+
+    if (!::getLocalTime(&localTime))
+        return false;
+
+    return localTime.tm_isdst > 0;
 }
 
 tm TimeManager::getLocalTime() const

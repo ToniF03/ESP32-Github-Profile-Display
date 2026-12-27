@@ -17,6 +17,7 @@ class TimeManager
 public:
     bool begin();
     bool isSynchronized() const;
+    bool isGermanSummerTime() const;
     tm getLocalTime() const;
     String getFormattedDate() const;
     String getFormattedTime() const;

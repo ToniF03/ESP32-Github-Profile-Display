@@ -12,9 +12,7 @@
 namespace TimeConfig
 {
     constexpr char Server[] = "pool.ntp.org";
-
-    constexpr long GmtOffset = 3600;
-    constexpr long DstOffset = 3600;
+    constexpr char TimeZone[] = "CET-1CEST,M3.5.0,M10.5.0/3";
 
     constexpr uint64_t SleepTime = 3600ULL * 1000000ULL;
 }
