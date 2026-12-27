@@ -29,6 +29,7 @@ public:
                        const GitHubProfile *profile,
                        const DeviceInformation &deviceInformation);
     void drawConnectionError();
+    void drawFetchingError();
     void init(const int rotation, const uint16_t textColor);
     void hibernate();
 

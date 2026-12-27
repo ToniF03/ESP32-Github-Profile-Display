@@ -7,7 +7,7 @@
 #include "displayRenderer.h"
 
 DisplayRenderer::DisplayRenderer()
-    : _display(DisplayConfig::DisplayModel(Pins::BSY, Pins::BSY, Pins::BSY, Pins::BSY)),
+    : _display(DisplayConfig::DisplayModel(Pins::CS, Pins::DC, Pins::RST, Pins::BSY)),
       _dithering(_display)
 {
 }
@@ -52,6 +52,31 @@ void DisplayRenderer::drawConnectionError()
         _display.getTextBounds("WiFi Connection", 0, 0, &tbx, &tby, &tbw, &tbh);
         _display.setCursor(400 - (tbw / 2), 368); // 30 px top margin
         _display.print("WiFi Connection");
+
+        _display.getTextBounds("failed", 0, 368 + tbh + 30, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), tby);
+        _display.print("failed");
+    } while (_display.nextPage());
+}
+
+void DisplayRenderer::drawFetchingError()
+{
+    _display.setFont(&Roboto_Regular_11pt8b);
+    do
+    {
+        _display.clearScreen();
+        _display.fillScreen(GxEPD_WHITE);
+        _display.fillRect(302, 142, 196, 196, GxEPD_BLACK);
+        _dithering.fillGrayRect(430, 142, 68, 98, 7);
+        _display.drawBitmap(302, 142, wifi_x_196x196, 196, 196, GxEPD_WHITE);
+
+        int16_t tbx, tby;
+        uint16_t tbw, tbh;
+        String splitString;
+        // TODO: Split the WiFi Connection string by the middle of the number of spaces
+        _display.getTextBounds("Fetching data", 0, 0, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), 368); // 30 px top margin
+        _display.print("Fetching data");
 
         _display.getTextBounds("failed", 0, 368 + tbh + 30, &tbx, &tby, &tbw, &tbh);
         _display.setCursor(400 - (tbw / 2), tby);
@@ -178,8 +203,9 @@ void DisplayRenderer::drawHeatmap(const GitHubStats *stats, const DeviceInformat
             int index = week * 7 + day;
             if (index >= 371)
                 break;
-            // Map contribution count to grayscale level (3=light, 16=dark)
-            int color = map(stats->commits[index], 0, stats->maxContributions, 3, 16);
+            // Map contribution count to grayscale level (5=light, 16=dark)
+            int color = map(stats->commits[index], 0, stats->maxContributions, 5, 16);
+            color = color == 0 ? 3 : color; // Ensure minimum color level for visibility
             _dithering.fillGrayRoundRect(Layout::HeatmapX + week * 15, Layout::HeatmapY + day * 33, 10, 27, 2, color);
         }
     }

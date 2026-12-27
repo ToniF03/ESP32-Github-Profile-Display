@@ -19,6 +19,7 @@ constexpr Strings English =
         "Most in a Day",
 
         "WiFi Connection failed",
+        "Fetching data failed",
 
         "Excellent",
         "Good",

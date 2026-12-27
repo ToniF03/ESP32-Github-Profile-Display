@@ -25,7 +25,7 @@ GitHubProfile *GitHubParser::getProfile(const String User)
     DeserializationError error = deserializeJson(doc, profileJson);
     if (error)
     {
-        Serial.print("Error occured while fetching the profile: ");
+        Serial.println("[!] Error occurred while fetching the profile: " + String(error.c_str()));
         Serial.println(error.c_str());
         return nullptr;
     }
@@ -40,6 +40,8 @@ GitHubProfile *GitHubParser::getProfile(const String User)
     profile->email = doc["email"].as<String>();
     profile->name = doc["name"].as<String>();
     profile->twitterUsername = doc["twitter_username"].as<String>();
+
+    Serial.println("[✓] Successfully fetched GitHub profile data for user: " + User);
 
     return profile;
 }
@@ -57,8 +59,7 @@ GitHubRepo *GitHubParser::getRepos(const String User, const int amount)
 
     if (error)
     {
-        Serial.print("Error occured while fetching repos: ");
-        Serial.println(error.c_str());
+        Serial.println("[!] Error occurred while fetching repositories: " + String(error.c_str()));
         return nullptr;
     }
 
@@ -73,6 +74,8 @@ GitHubRepo *GitHubParser::getRepos(const String User, const int amount)
         repo.watchers = doc[i]["watchers_count"].as<int>();
         repos[i] = repo;
     }
+
+    Serial.println("[✓] Successfully fetched " + String(amount) + " repositories for user: " + User);
 
     return repos;
 }
@@ -90,8 +93,7 @@ GitHubRepo *GitHubParser::getRepo(const String repoName, const String User)
 
     if (error)
     {
-        Serial.print("Error occured while fetching repos: ");
-        Serial.println(error.c_str());
+        Serial.println("[!] Error occurred while fetching repository: " + String(error.c_str()));
         return nullptr;
     }
 
@@ -101,6 +103,8 @@ GitHubRepo *GitHubParser::getRepo(const String repoName, const String User)
     repo->name = doc["name"].as<String>();
     repo->stargazers = doc["stargazers_count"].as<int>();
     repo->watchers = doc["watchers_count"].as<int>();
+
+    Serial.println("[✓] Successfully fetched repository: " + repoName + " for user: " + User);
 
     return repo;
 }
@@ -114,8 +118,8 @@ GitHubStats *GitHubParser::getStatistics(const uint8_t currentWeekday)
 
     if (error)
     {
-        Serial.print("Error occured while fetching profile statistics: ");
-        Serial.println(error.c_str());
+        Serial.println("[!] Error occurred while fetching profile statistics: " + String(error.c_str()));
+        return nullptr;
     }
 
     // Initialize statistics variables
@@ -157,6 +161,8 @@ GitHubStats *GitHubParser::getStatistics(const uint8_t currentWeekday)
         else
             break;
     }
+
+    Serial.println("[✓] Successfully fetched GitHub statistics for user: " + _user);
 
     return stats;
 }

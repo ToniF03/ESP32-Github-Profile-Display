@@ -17,6 +17,7 @@ struct Strings
     const char* mostInDay;
 
     const char* wifiFailed;
+    const char* fetchingFailed;
     const char* excellent;
     const char* good;
     const char* fair;

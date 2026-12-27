@@ -60,9 +60,11 @@ void setup()
 
   if (!wifimg.init())
   {
+    Serial.println("[!] WiFi connection failed");
     renderer.drawConnectionError();
     goDeepSleep();
   }
+  Serial.println("[✓] WiFi connected successfully: " + String(wifimg.getWiFidesc()) + " (" + String(wifimg.RSSI()) + " dBm)");
 
   deviceInformation.WiFi_Strength = wifimg.RSSI();
   deviceInformation.WiFi_Description = wifimg.getWiFidesc();
@@ -70,11 +72,21 @@ void setup()
   tm.begin();
 
   // Format and display current time
-  Serial.println(tm.getFormattedDateTime());
+  Serial.println("[✓] Time synchronized successfully: " + tm.getFormattedDateTime());
   strcpy(deviceInformation.time_string, tm.getFormattedDateTime().c_str());
   deviceInformation.weekday = tm.getWeekday();
   profile = ghParser.getProfile();
+  if (profile == nullptr)
+  {
+    renderer.drawFetchingError();
+    goDeepSleep();
+  }
   stats = ghParser.getStatistics(deviceInformation.weekday);
+  if (stats == nullptr)
+  {
+    renderer.drawFetchingError();
+    goDeepSleep();
+  }
 
   // Draw the GitHub Dashboard
   renderer.drawDashboard(stats, profile, deviceInformation);

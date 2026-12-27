@@ -19,6 +19,7 @@ constexpr Strings German =
         "Meiste an einem Tag",
 
         "WLAN-Verbindung fehlgeschlagen",
+        "Fehler beim Abrufen der Daten",
 
         "Ausgezeichnet",
         "Gut",
