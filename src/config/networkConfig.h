@@ -9,7 +9,7 @@
 
 #include <Arduino.h>
 
-namespace Network
+namespace NetworkConfig
 {
     const char Hostname[] = "PixelPioneer GitHub Display";
 

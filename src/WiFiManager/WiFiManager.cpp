@@ -65,7 +65,7 @@ bool WiFiManager::init()
 
 bool WiFiManager::init(const char *SSID, const char *PASSWORD)
 {
-    WiFi.setHostname(Network::Hostname);
+    WiFi.setHostname(NetworkConfig::Hostname);
 
     if (storedChannel != 0 && storedIP != 0)
     {
@@ -83,7 +83,7 @@ bool WiFiManager::init(const char *SSID, const char *PASSWORD)
         Serial.print(".");
         delay(200);
 
-        if (timer.elapsed() >= Network::Timeout)
+        if (timer.elapsed() >= NetworkConfig::Timeout)
         {
             return false;
         }

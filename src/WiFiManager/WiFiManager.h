@@ -11,7 +11,7 @@
 #include <WiFi.h>
 
 #include "i18n/i18n.h"
-#include "config/networkConfig.h"
+#include "../config/networkConfig.h"
 #include "resources/credentials.h"
 #include "timer/timer.h"
 
