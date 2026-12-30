@@ -2,8 +2,7 @@
 
 A beautiful e-paper display that shows your GitHub contribution statistics on a 7.5" e-ink screen. The ESP32 fetches your GitHub profile data via WiFi and renders an elegant dashboard with a contribution heatmap, streaks, and detailed statistics—all with ultra-low power consumption thanks to deep sleep mode.
 
-![Project Preview](preview.jpg)
-*To be added*
+![Project Preview](assets/preview.png)
 
 ## Features
 
