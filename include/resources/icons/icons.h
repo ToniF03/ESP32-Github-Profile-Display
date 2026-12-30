@@ -61,4 +61,7 @@
 #include "16x16/wi_time_7_16x16.h"
 #include "16x16/wi_time_8_16x16.h"
 #include "16x16/wi_time_9_16x16.h"
+#include "196x196/wi_cloud_down_196x196.h"
+#include "196x196/wi_time_4_196x196.h"
+#include "196x196/wifi_x_196x196.h"
 #endif
