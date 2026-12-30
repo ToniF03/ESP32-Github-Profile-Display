@@ -12,14 +12,22 @@
 
 constexpr Strings German =
     {
+        "de",
+
+        "Englisch",
+        "Deutsch",
+        "Russisch",
+
+        "WLAN-Verbindung fehlgeschlagen",
+        "Fehler beim Abrufen der Daten",
+        "Niedriger Batteriestand",
+        "Fehler beim Abrufen der Zeit",
+        
         "Beiträge im letzten Jahr",
         "Längste Serie",
         "Aktuelle Serie",
         "Durchschnitt pro Tag",
         "Meiste an einem Tag",
-
-        "WLAN-Verbindung fehlgeschlagen",
-        "Fehler beim Abrufen der Daten",
 
         "Ausgezeichnet",
         "Gut",

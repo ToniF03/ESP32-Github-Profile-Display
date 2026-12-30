@@ -59,31 +59,6 @@ void DisplayRenderer::drawConnectionError()
     } while (_display.nextPage());
 }
 
-void DisplayRenderer::drawFetchingError()
-{
-    _display.setFont(&Roboto_Regular_11pt8b);
-    do
-    {
-        _display.clearScreen();
-        _display.fillScreen(GxEPD_WHITE);
-        _display.fillRect(302, 142, 196, 196, GxEPD_BLACK);
-        _dithering.fillGrayRect(430, 142, 68, 98, 7);
-        _display.drawBitmap(302, 142, wifi_x_196x196, 196, 196, GxEPD_WHITE);
-
-        int16_t tbx, tby;
-        uint16_t tbw, tbh;
-        String splitString;
-        // TODO: Split the WiFi Connection string by the middle of the number of spaces
-        _display.getTextBounds("Fetching data", 0, 0, &tbx, &tby, &tbw, &tbh);
-        _display.setCursor(400 - (tbw / 2), 368); // 30 px top margin
-        _display.print("Fetching data");
-
-        _display.getTextBounds("failed", 0, 368 + tbh + 30, &tbx, &tby, &tbw, &tbh);
-        _display.setCursor(400 - (tbw / 2), tby);
-        _display.print("failed");
-    } while (_display.nextPage());
-}
-
 void DisplayRenderer::drawFailedTimeFetch()
 {
     String firstPart;
@@ -120,7 +95,7 @@ void DisplayRenderer::drawFetchingError()
     {
         _display.fillScreen(GxEPD_WHITE);
         _display.fillRect(302, 142, 196, 196, GxEPD_BLACK);
-        _display.fillRect(375, 234, 50, 51, GxEPD_RED);
+        _dithering.fillGrayRect(375, 234, 50, 51, 7);
         _display.drawBitmap(302, 142, wifi_x_196x196, 196, 196, GxEPD_WHITE);
 
         int16_t tbx, tby;
@@ -149,8 +124,8 @@ void DisplayRenderer::drawLowBattery()
         _display.fillRoundRect(503, 220, 20, 40, 5, GxEPD_BLACK);
         _display.fillRoundRect(298, 194, 205, 92, 10, GxEPD_WHITE);
         _display.fillRoundRect(308, 204, 185, 72, 10, GxEPD_BLACK);
-        fillPolygon(359, 306, 352, 306, 424, 178, 417, 178, GxEPD_WHITE);
-        fillPolygon(425, 178, 440, 178, 360, 306, 375, 306, GxEPD_RED);
+        _dithering.fillGrayPolygon(359, 306, 352, 306, 424, 178, 417, 178, 0);
+        _dithering.fillGrayPolygon(425, 178, 440, 178, 360, 306, 375, 306, 7);
 
         _display.fillTriangle(376, 306, 383, 306, 441, 178, GxEPD_WHITE);
         _display.fillTriangle(448, 178, 383, 306, 441, 178, GxEPD_WHITE);
@@ -294,6 +269,41 @@ void DisplayRenderer::drawHeatmap(const GitHubStats *stats, const DeviceInformat
     }
 }
 
-void DisplayRenderer::hibernate() {
+void DisplayRenderer::hibernate()
+{
     _display.hibernate();
+}
+
+void DisplayRenderer::splitAtTwoThirdsOfSpaces(const String &text, String &firstPart, String &secondPart) const
+{
+    size_t spaceCount = 0;
+    for (size_t i = 0; i < text.length(); ++i)
+    {
+        if (text[i] == ' ')
+            ++spaceCount;
+    }
+
+    if (spaceCount == 0)
+    {
+        firstPart = text;
+        secondPart = "";
+        return;
+    }
+
+    size_t splitSpace = (spaceCount * 2) / 3;
+    if (splitSpace == 0)
+        splitSpace = 1;
+
+    size_t splitIndex = 0;
+    size_t spacesSeen = 0;
+    for (; splitIndex < text.length(); ++splitIndex)
+    {
+        if (text[splitIndex] == ' ' && ++spacesSeen == splitSpace)
+            break;
+    }
+
+    firstPart = text.substring(0, splitIndex);
+    secondPart = text.substring(splitIndex + 1);
+    firstPart.trim();
+    secondPart.trim();
 }

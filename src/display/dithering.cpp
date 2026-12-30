@@ -226,3 +226,68 @@ void Dithering::fillGrayRoundRect(int x, int y, int w, int h, int radius, uint8_
     fillGrayCircle(x + radius, y + h - radius - 1, radius, level);
     fillGrayCircle(x + w - radius - 1, y + h - radius - 1, radius, level);
 }
+
+/**
+ * Fill a quadrilateral with dithered grayscale by splitting it into two triangles
+ * @param x1 Vertex 1 X coordinate
+ * @param y1 Vertex 1 Y coordinate
+ * @param x2 Vertex 2 X coordinate
+ * @param y2 Vertex 2 Y coordinate
+ * @param x3 Vertex 3 X coordinate
+ * @param y3 Vertex 3 Y coordinate
+ * @param x4 Vertex 4 X coordinate
+ * @param y4 Vertex 4 Y coordinate
+ * @param level Grayscale level (0-17)
+ */
+void Dithering::fillGrayPolygon(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t x3, int16_t y3, int16_t x4, int16_t y4, uint8_t level)
+{
+    // Split the quadrilateral into two triangles and fill each
+    fillGrayTriangle(x1, y1, x2, y2, x3, y3, level);
+    fillGrayTriangle(x1, y1, x3, y3, x4, y4, level);
+}
+
+/**
+ * Fill a triangle with dithered grayscale using scanline algorithm
+ * @param x1 Vertex 1 X coordinate
+ * @param y1 Vertex 1 Y coordinate
+ * @param x2 Vertex 2 X coordinate
+ * @param y2 Vertex 2 Y coordinate
+ * @param x3 Vertex 3 X coordinate
+ * @param y3 Vertex 3 Y coordinate
+ * @param level Grayscale level (0-17)
+ */
+void Dithering::fillGrayTriangle(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t x3, int16_t y3, uint8_t level)
+{
+    // Sort the vertices by y-coordinate ascending (y1 <= y2 <= y3)
+    if (y1 > y2) { std::swap(x1, x2); std::swap(y1, y2); }
+    if (y1 > y3) { std::swap(x1, x3); std::swap(y1, y3); }
+    if (y2 > y3) { std::swap(x2, x3); std::swap(y2, y3); }
+
+    // Calculate the slopes of the triangle edges
+    float dx12 = (y2 - y1) ? (float)(x2 - x1) / (y2 - y1) : 0;
+    float dx13 = (y3 - y1) ? (float)(x3 - x1) / (y3 - y1) : 0;
+    float dx23 = (y3 - y2) ? (float)(x3 - x2) / (y3 - y2) : 0;
+
+    float sx = x1;
+    float ex = x1;
+
+    // Fill the triangle line by line
+    for (int16_t y = y1; y <= y3; ++y)
+    {
+        if (y < y2)
+        {
+            sx += dx12;
+            ex += dx13;
+        }
+        else
+        {
+            sx += dx23;
+            ex += dx13;
+        }
+
+        for (int16_t x = sx; x <= ex; ++x)
+        {
+            drawGrayPixel(x, y, level);
+        }
+    }
+}

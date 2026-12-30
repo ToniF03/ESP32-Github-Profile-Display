@@ -12,14 +12,22 @@
 
 constexpr Strings English =
     {
+        "en",
+
+        "English",
+        "German",
+        "Russian",
+
+        "WiFi Connection failed",
+        "Fetching data failed",
+        "Low Battery",
+        "Failed to fetch time",
+
         "Contributions in the last year",
         "Longest Streak",
         "Current Streak",
         "Average per Day",
         "Most in a Day",
-
-        "WiFi Connection failed",
-        "Fetching data failed",
 
         "Excellent",
         "Good",

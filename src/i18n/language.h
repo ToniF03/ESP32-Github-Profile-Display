@@ -10,14 +10,23 @@
 
 struct Strings
 {
+    const char* languageCode;
+
+    const char* english;
+    const char* german;
+    const char* russian;
+
+    const char* wifiFailed;
+    const char* fetchingFailed;
+    const char* lowBattery;
+    const char* failedTimeFetch;
+
     const char* contributions;
     const char* longestStreak;
     const char* currentStreak;
     const char* averagePerDay;
     const char* mostInDay;
 
-    const char* wifiFailed;
-    const char* fetchingFailed;
     const char* excellent;
     const char* good;
     const char* fair;

@@ -31,6 +31,7 @@ public:
     void drawConnectionError();
     void drawFetchingError();
     void drawFailedTimeFetch();
+    void drawLowBattery();
     void init(const int rotation, const uint16_t textColor);
     void hibernate();
 
@@ -43,4 +44,5 @@ private:
     void drawHeatmap(const GitHubStats *stats, const DeviceInformation &deviceInformation);
     void drawFooter(const GitHubProfile *profile,
                     const DeviceInformation &deviceInformation);
+    void splitAtTwoThirdsOfSpaces(const String &text, String &firstPart, String &secondPart) const;
 };

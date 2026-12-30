@@ -34,6 +34,10 @@ public:
 
     void drawGrayLine(int x0, int y0, int x1, int y1, uint8_t level);
 
+    void fillGrayPolygon(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t x3, int16_t y3, int16_t x4, int16_t y4, uint8_t level);
+
+    void fillGrayTriangle(int16_t x1, int16_t y1, int16_t x2, int16_t y2, int16_t x3, int16_t y3, uint8_t level);
+
 private:
     DisplayConfig::DisplayType &display;
 
