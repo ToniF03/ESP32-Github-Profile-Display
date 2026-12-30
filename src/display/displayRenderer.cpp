@@ -84,6 +84,89 @@ void DisplayRenderer::drawFetchingError()
     } while (_display.nextPage());
 }
 
+void DisplayRenderer::drawFailedTimeFetch()
+{
+    String firstPart;
+    String secondPart;
+    splitAtTwoThirdsOfSpaces(getStrings().failedTimeFetch, firstPart, secondPart);
+
+    _display.setFont(&Roboto_Regular_11pt8b);
+    do
+    {
+        _display.fillScreen(GxEPD_WHITE);
+        _display.fillRect(302, 142, 196, 196, GxEPD_BLACK);
+        _display.drawBitmap(302, 142, wi_time_4_196x196, 196, 196, GxEPD_WHITE);
+
+        int16_t tbx, tby;
+        uint16_t tbw, tbh;
+        _display.getTextBounds(firstPart, 0, 0, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), 368); // 30 px top margin
+        _display.print(firstPart);
+        _display.getTextBounds(secondPart, 0, 368 + tbh + 25, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), tby);
+        _display.print(secondPart);
+    } while (_display.nextPage());
+}
+
+void DisplayRenderer::drawFetchingError()
+{
+    String firstPart;
+    String secondPart;
+    splitAtTwoThirdsOfSpaces(getStrings().fetchingFailed, firstPart, secondPart);
+
+    _display.firstPage();
+    _display.setFont(&Roboto_Regular_11pt8b);
+    do
+    {
+        _display.fillScreen(GxEPD_WHITE);
+        _display.fillRect(302, 142, 196, 196, GxEPD_BLACK);
+        _display.fillRect(375, 234, 50, 51, GxEPD_RED);
+        _display.drawBitmap(302, 142, wifi_x_196x196, 196, 196, GxEPD_WHITE);
+
+        int16_t tbx, tby;
+        uint16_t tbw, tbh;
+        _display.getTextBounds(firstPart, 0, 0, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), 368); // 30 px top margin
+        _display.print(firstPart);
+
+        _display.getTextBounds(secondPart, 0, 368 + tbh + 25, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), tby);
+        _display.print(secondPart);
+    } while (_display.nextPage());
+}
+
+void DisplayRenderer::drawLowBattery()
+{
+    String firstPart;
+    String secondPart;
+    splitAtTwoThirdsOfSpaces(getStrings().lowBattery, firstPart, secondPart);
+
+    _display.firstPage();
+    _display.setFont(&Roboto_Regular_11pt8b);
+    do
+    {
+        _display.fillRoundRect(288, 184, 225, 112, 10, GxEPD_BLACK);
+        _display.fillRoundRect(503, 220, 20, 40, 5, GxEPD_BLACK);
+        _display.fillRoundRect(298, 194, 205, 92, 10, GxEPD_WHITE);
+        _display.fillRoundRect(308, 204, 185, 72, 10, GxEPD_BLACK);
+        fillPolygon(359, 306, 352, 306, 424, 178, 417, 178, GxEPD_WHITE);
+        fillPolygon(425, 178, 440, 178, 360, 306, 375, 306, GxEPD_RED);
+
+        _display.fillTriangle(376, 306, 383, 306, 441, 178, GxEPD_WHITE);
+        _display.fillTriangle(448, 178, 383, 306, 441, 178, GxEPD_WHITE);
+
+        int16_t tbx, tby;
+        uint16_t tbw, tbh;
+        _display.getTextBounds(firstPart, 0, 0, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), 350);
+        _display.print(firstPart);
+
+        _display.getTextBounds(secondPart, 0, 350 + tbh + 25, &tbx, &tby, &tbw, &tbh);
+        _display.setCursor(400 - (tbw / 2), tby);
+        _display.print(secondPart);
+    } while (_display.nextPage());
+}
+
 void DisplayRenderer::drawStatistics(const GitHubStats *stats)
 {
     int16_t tbx, tby;
