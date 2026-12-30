@@ -82,12 +82,14 @@ void setup()
     renderer.drawFetchingError();
     goDeepSleep();
   }
+
   stats = ghParser.getStatistics(deviceInformation.weekday);
   if (stats == nullptr)
   {
     renderer.drawFetchingError();
     goDeepSleep();
   }
+  Serial.println("[✓] GitHub data fetched successfully for user: " + String(profile->username));
 
   // Draw the GitHub Dashboard
   renderer.drawDashboard(stats, profile, deviceInformation);

@@ -251,6 +251,8 @@ void DisplayRenderer::drawFooter(const GitHubProfile *profile, const DeviceInfor
 
 void DisplayRenderer::drawHeatmap(const GitHubStats *stats, const DeviceInformation &deviceInformation)
 {
+    Serial.println(stats->commits[371]);
+    delay(1000);
     // Render contribution heatmap (53 weeks x 7 days)
     for (int week = 0; week < 53; week++)
     {

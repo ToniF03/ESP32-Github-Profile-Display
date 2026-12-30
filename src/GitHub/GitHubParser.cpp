@@ -115,7 +115,7 @@ GitHubStats *GitHubParser::getStatistics(const uint8_t currentWeekday)
     JsonDocument doc;
     String statsJson = client.getStatisticsData(_user);
     DeserializationError error = deserializeJson(doc, statsJson);
-    GitHubStats *stats = new GitHubStats;
+    GitHubStats *stats = new GitHubStats{};
 
     if (error)
     {
